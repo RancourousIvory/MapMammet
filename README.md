@@ -36,12 +36,12 @@ English game clients only, for now. Want another language? [Open an issue](https
 
 ## Install
 
-Map Mammet isn't in the official Dalamud plugin list. Add its custom repository instead:
+Map Mammet isn't in the official Dalamud plugin list. Add the Mammet plugins repository instead. It covers all of RancourousIvory's plugins:
 
 1. In game, type `/xlsettings` and open the **Experimental** tab.
 2. Under **Custom Plugin Repositories**, paste this URL into an empty row, click **+**, tick **Enabled**, and **Save**:
    ```
-   https://raw.githubusercontent.com/RancourousIvory/MapMammet/main/repo.json
+   https://raw.githubusercontent.com/RancourousIvory/MammetPlugins/main/repo.json
    ```
 3. If you have the official **Mappy**, disable it.
 4. Type `/xlplugins`, search for **Map Mammet** and install it. Updates arrive through the plugin installer like any other plugin.
@@ -57,7 +57,7 @@ Custom repositories aren't reviewed by the Dalamud team. Only add repositories y
 
 ## Releasing
 
-Push a version tag such as `v3.2.0.1`. The Release workflow builds the plugin with that version, attaches `latest.zip` to a GitHub release, and updates `repo.json` on `main`.
+Push a version tag such as `v3.2.0.1`. The Release workflow builds the plugin with that version, attaches `latest.zip` to a GitHub release, and updates `repo.json` on `main`. [MammetPlugins](https://github.com/RancourousIvory/MammetPlugins) picks the new version up from there.
 
 ## License
 
