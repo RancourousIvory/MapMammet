@@ -1,0 +1,42 @@
+﻿using System.Numerics;
+using Dalamud.Utility;
+using FFXIVClientStructs.FFXIV.Client.Game.UI;
+using MapMammet.Classes;
+using MarkerInfo = MapMammet.Classes.MarkerInfo;
+
+namespace MapMammet.Extensions;
+
+// MapMarkerData struct represents dynamic markers that have information like radius, and other fields.
+public static class MapMarkerDataExtensions
+{
+    public static void Draw(this MapMarkerData marker, Vector2 offset, float scale)
+    {
+        if ((marker.Flags & 1) == 1) return;
+
+        DrawHelpers.DrawMapMarker(new MarkerInfo
+        {
+            Position = (marker.Position.AsMapVector() * DrawHelpers.GetMapScaleFactor() - DrawHelpers.GetMapOffsetVector() + DrawHelpers.GetMapCenterOffsetVector()) * scale,
+            Offset = offset,
+            Scale = scale,
+            IconId = marker.IconId,
+            Radius = marker.Radius,
+            RadiusColor = System.SystemConfig.AreaColor,
+            RadiusOutlineColor = System.SystemConfig.AreaOutlineColor,
+            PrimaryText = () => GetMarkerPrimaryText(marker),
+            IsDynamicMarker = true,
+            ObjectiveId = marker.ObjectiveId,
+            MarkerType = (MarkerType)marker.MarkerType,
+            DataId = marker.DataId,
+        });
+    }
+
+    private static unsafe string GetMarkerPrimaryText(MapMarkerData marker)
+    {
+        if (marker.TooltipString is null) return string.Empty;
+        if (marker.TooltipString->StringPtr.Value is null) return string.Empty;
+        if (marker.TooltipString->StringPtr.ExtractText().IsNullOrEmpty()) return string.Empty;
+
+        var text = marker.TooltipString->StringPtr.ExtractText();
+        return marker.RecommendedLevel is 0 ? text : $"Lv. {marker.RecommendedLevel} {text}";
+    }
+}

@@ -1,0 +1,30 @@
+﻿<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+    <PropertyGroup>
+        <Name>Map Mammet</Name>
+        <AssemblyName>MapMammet</AssemblyName>
+        <RootNamespace>MapMammet</RootNamespace>
+        <InternalName>MapMammet</InternalName>
+        <Author>RancourousIvory</Author>
+        <Version>3.2.0.1</Version>
+        <Punchline>A more versatile in-game map.</Punchline>
+        <Description>Replaces the in-game map with a movable, resizable window: choose which icons show and how big they are, search for maps and aetherytes, and list quests, FATEs and recent flags.
+
+Map Mammet is a fork of Mappy by MidoriKami and harbingerftw (AGPL-3.0) that fixes maps that load black or blank, HD map textures, and quest and gathering links that open the wrong map. Don't enable it together with Mappy: both replace the map.</Description>
+        <RepoUrl>https://github.com/RancourousIvory/MapMammet</RepoUrl>
+        <Tags>map;mapping;overlay;utility</Tags>
+        <CategoryTags>jobs</CategoryTags>
+        <AcceptsFeedback>true</AcceptsFeedback>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\KamiLib\KamiLib.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Reference Include="TerraFX.Interop.Windows" Private="false"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Include="..\LICENSE;..\NOTICE.md" CopyToOutputDirectory="PreserveNewest" Visible="false"/>
+    </ItemGroup>
+</Project>
