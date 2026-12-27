@@ -13,6 +13,7 @@ using KamiLib.CommandManager;
 using KamiLib.Extensions;
 using KamiLib.Window;
 using MapMammet.Classes;
+using MapMammet.Controllers;
 using MapMammet.Data;
 
 namespace MapMammet.Windows;
@@ -86,7 +87,19 @@ public class MapFunctionsTab : ITabItem
 
             using (ImRaii.PushIndent())
             using (ImRaii.Disabled(!System.SystemConfig.ShowPluginMarkers)) {
+                configChanged |= ImGuiTweaks.Checkbox("Hunt Helper", ref System.SystemConfig.ShowHuntHelperMarks,
+                    "Shows the marks in Hunt Helper's train.\nHunt Helper doesn't say which world a mark was seen on.");
+                configChanged |= ImGuiTweaks.Checkbox("Hunt Alerts", ref System.SystemConfig.ShowHuntAlertsMarks,
+                    "Shows S ranks and where trains start, for the world you're on.\nOnly alerts that Hunt Alerts lets through while Map Mammet is running.");
+                configChanged |= ImGui.Checkbox("Show Dead Hunt Helper Marks", ref System.SystemConfig.ShowDeadHuntMarks);
+                configChanged |= ImGui.SliderInt("Hide Hunt Marks After (Minutes)", ref System.SystemConfig.HuntMarkMaxAge, 10, 480);
+
+                ImGuiHelpers.ScaledDummy(5.0f);
+
                 foreach (var (source, count) in System.IpcController.Markers.Sources) {
+                    // These have their own checkboxes above.
+                    if (source is HuntController.HuntHelperSource or HuntController.HuntAlertsSource) continue;
+
                     var shown = !System.SystemConfig.HiddenMarkerSources.Contains(source);
                     if (!ImGui.Checkbox($"{source} ({count})###markers_{source}", ref shown)) continue;
 

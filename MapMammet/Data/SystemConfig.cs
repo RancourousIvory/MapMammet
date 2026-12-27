@@ -105,6 +105,11 @@ public class SystemConfig : CharacterConfiguration
     public bool ShowPluginMarkers = true;
     public HashSet<string> HiddenMarkerSources = [];
 
+    public bool ShowHuntHelperMarks = true;
+    public bool ShowHuntAlertsMarks = true;
+    public bool ShowDeadHuntMarks = false;
+    public int HuntMarkMaxAge = 120;
+
     // Do not persist this setting
     [JsonIgnore]
     public bool DebugMode = false;

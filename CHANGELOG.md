@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.0.0
+
+- With Hunt Helper installed, the map shows the marks in your train.
+- With Hunt Alerts installed, the map shows S ranks on your current world until they're killed, and where hunt trains start.
+- Turn either off, show dead marks, or change how long marks stay in the settings under Map Functions.
+
 ## 3.3.0.0
 
 - Other plugins can put their own markers on the map. You can hide them all, or one plugin's, in the settings under Map Functions.

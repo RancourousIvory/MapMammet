@@ -67,5 +67,47 @@ Parallel.For(0, 2000, i => {
 });
 Check("parallel use", busy.Sources.All(s => s.Value == 2));
 
+// Hunt marks. Map 2 has an offset and another scale; territory 20 is on it.
+var now = new DateTime(2026, 1, 1, 12, 0, 0, DateTimeKind.Utc);
+var hour = TimeSpan.FromHours(1);
+MapScale? Scale(uint id) => id switch { 1 => new MapScale(100, 0, 0), 2 => new MapScale(200, -50, 120), _ => null };
+HuntMarks NewHunts() => new(t => t is 20 ? 2u : 0u, Scale, id => id switch { 7 => new HuntMob("Laideronnette", 3), 8 => new HuntMob("Forneus", 2), _ => new HuntMob("", 0) });
+T Convert<T>(object value) => Newtonsoft.Json.JsonConvert.DeserializeObject<T>(Newtonsoft.Json.JsonConvert.SerializeObject(value))!;
+
+// Dalamud converts between the plugins' types the same way. These have the senders' member names.
+var world = new Vector2(123.4f, -321.5f);
+Vector2 AsHuntHelper(Vector2 w, float size) => new(2048 / size + w.X / 50 + 1, 2048 / size + w.Y / 50 + 1);
+object Mob(uint id, uint map, bool dead, double minutes, uint instance = 0) => new { Name = id == 8 ? "Forneus" : "", MobID = id, TerritoryID = 20u, MapID = map, Instance = instance, Position = AsHuntHelper(world, 200), Dead = dead, LastSeenUTC = now.AddMinutes(-minutes) };
+var hunts = NewHunts();
+var train = Convert<System.Collections.Generic.List<HuntHelperMob>>(new[] { Mob(8, 2, false, 5, 2), Mob(7, 0, false, 0), Mob(8, 2, true, 5), Mob(8, 2, false, 61, 3), Mob(8, 99, false, 1) });
+var fromTrain = hunts.FromTrain(train, now, hour, false);
+Check("train: dead, old and unknown map left out", fromTrain.Count == 2);
+Check("train: position undone, offset map", Vector2.Distance(new Vector2(fromTrain[0].X!.Value, fromTrain[0].Z!.Value), world) < 0.05f);
+Check("train: title, detail, icon", fromTrain[0] is { Title: "A rank: Forneus", Detail: "Instance 2\nLast seen 5 min ago", IconId: HuntMarks.ARankIcon, MapId: 2 });
+Check("train: missing map and name filled in", fromTrain[1] is { Title: "S rank: Laideronnette", Detail: "Last seen just now", MapId: 2, IconId: HuntMarks.SRankIcon });
+Check("train: dead shown on request", hunts.FromTrain(train, now, hour, true).Any(m => m.Title == "A rank: Forneus (dead)"));
+Check("train: store accepts them", NewStore().Add("Hunt Helper", JsonSerializer.Serialize(fromTrain), true) == 2);
+
+HuntAlert Alert(string type, uint? creature, uint huntWorld, float x, double minutes, int instance = 1, string id = "m1") => Convert<HuntAlert>(new { Message = "text", HuntType = type, HuntKind = "Dawntrail", HuntWorldId = huntWorld, CurrentWorldId = 5u, CurrentWorldRegionGroupId = 1u, HuntWorldRegionGroupId = 1u, PostedTime = new DateTimeOffset(now), PostedEpoch = new DateTimeOffset(now.AddMinutes(-minutes)).ToUnixTimeSeconds(), StartingAetheryteId = 3u, StartingTerritoryTypeId = 20u, Instance = instance, MapLocationCoords = (Vector2?)new Vector2(x, x), creatureNameId = creature, MessageId = id });
+hunts.AddAlert(Alert("srank", 7, 5, 11.2f, 3, 2), now);
+hunts.AddAlert(Alert("srank", 7, 5, 0, 1, 2), now);
+hunts.AddAlert(Alert("srank", 7, 6, 11.2f, 3), now);
+hunts.AddAlert(Alert("new_hunt", 0, 5, 9, 10), now);
+hunts.AddAlert(Alert("other", 7, 5, 9, 10), now);
+var alerts = hunts.FromAlerts(5, now, 2 * hour);
+Check("alerts: only this world, unknown spot ignored", alerts.Count == 2);
+Check("alerts: S rank", alerts.Any(m => m is { Title: "S rank: Laideronnette", Detail: "Instance 2\nReported 3 min ago", MapId: 2, MapX: 11.2f, IconId: HuntMarks.SRankIcon }));
+Check("alerts: train start", alerts.Any(m => m is { Title: "Hunt train starts here (Dawntrail)", Detail: "Reported 10 min ago", IconId: HuntMarks.TrainIcon }));
+Check("alerts: other world", hunts.FromAlerts(6, now, 2 * hour).Count == 1);
+Check("alerts: store accepts them", NewStore().Add("Hunt Alerts", JsonSerializer.Serialize(alerts), true) == 2);
+
+HuntDeath Death(uint? creature, uint huntWorld, int instance, string id) => Convert<HuntDeath>(new { World = "x", HuntWorldId = huntWorld, CreatureName = "Laideronnette", CreatureNameId = creature, Instance = instance, DeathEpoch = 1L, MessageId = id });
+hunts.AddDeath(Death(7, 5, 1, "d"));
+Check("death: another instance keeps it", hunts.FromAlerts(5, now, 2 * hour).Count == 2);
+hunts.AddDeath(Death(7, 5, 2, "d"));
+Check("death: removes only that mark", hunts.FromAlerts(5, now, 2 * hour).Count == 1 && hunts.FromAlerts(6, now, 2 * hour).Count == 1);
+Check("alerts: train start goes after an hour, S rank stays", hunts.FromAlerts(5, now.AddMinutes(55), 2 * hour).Count == 0 && hunts.FromAlerts(6, now.AddMinutes(55), 2 * hour).Count == 1);
+Check("alerts: S rank goes at the age limit", hunts.FromAlerts(6, now.AddHours(2), 2 * hour).Count == 0);
+
 Console.WriteLine(failed == 0 ? "All checks passed." : $"{failed} checks failed.");
 return failed;

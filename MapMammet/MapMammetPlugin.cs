@@ -48,6 +48,7 @@ public sealed class MapMammetPlugin : IDalamudPlugin
         System.FlagController = new FlagController();
         System.AreaMapController = new AddonAreaMapController();
         System.IntegrationsController = new IntegrationsController();
+        System.HuntController = new HuntController();
 
         Service.PluginInterface.UiBuilder.OpenMainUi += OpenMapWindow;
 
@@ -83,6 +84,7 @@ public sealed class MapMammetPlugin : IDalamudPlugin
     public void Dispose()
     {
         System.MapWindow.OnClose();
+        System.HuntController.Dispose();
         System.CommandManager.Dispose();
         System.WindowManager.Dispose();
         System.IntegrationsController.Dispose();

@@ -8,8 +8,10 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\..\MapMammet\Classes\MarkerStore.cs" />
+    <Compile Include="..\..\MapMammet\Classes\HuntMarks.cs" />
     <Reference Include="Dalamud"><HintPath>$(DalamudLibPath)Dalamud.dll</HintPath></Reference>
     <Reference Include="Lumina.Excel"><HintPath>$(DalamudLibPath)Lumina.Excel.dll</HintPath></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(DalamudLibPath)Newtonsoft.Json.dll</HintPath></Reference>
     <Reference Include="Lumina"><HintPath>$(DalamudLibPath)Lumina.dll</HintPath></Reference>
   </ItemGroup>
 </Project>

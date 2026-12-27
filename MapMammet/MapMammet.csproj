@@ -5,7 +5,7 @@
         <RootNamespace>MapMammet</RootNamespace>
         <InternalName>MapMammet</InternalName>
         <Author>RancourousIvory</Author>
-        <Version>3.3.0.0</Version>
+        <Version>3.4.0.0</Version>
         <Punchline>A more versatile in-game map.</Punchline>
         <Description>Replaces the in-game map with a movable, resizable window: choose which icons show and how big they are, search for maps and aetherytes, and list quests, FATEs and recent flags.
 

@@ -24,6 +24,7 @@ public static class System {
     public static AddonAreaMapController AreaMapController { get; set; }
     public static FlagController FlagController { get; set; }
     public static IpcController IpcController { get; set; }
+    public static HuntController HuntController { get; set; }
     public static CommandManager CommandManager { get; set; }
     public static Teleporter Teleporter { get; set; }
 

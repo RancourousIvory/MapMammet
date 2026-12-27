@@ -96,7 +96,7 @@ public sealed class IpcController : IDisposable
         }
     }
 
-    private static MapScale? FindMap(uint mapId)
+    internal static MapScale? FindMap(uint mapId)
         => mapId is not 0 && Service.DataManager.GetExcelSheet<Map>().TryGetRow(mapId, out var map)
             ? new MapScale(map.SizeFactor, map.OffsetX, map.OffsetY)
             : null;

@@ -15,6 +15,7 @@ Map Mammet is a fork of [Mappy](https://github.com/harbingerftw/Mappy), original
 - **Right-click** the map for more: place a flag, or open the quest, FATE and flag history lists. Click an entry in a list to centre the map on it.
 - Shows fog of war, your radar range and view cone, and can follow your character.
 - Shows markers from other plugins that support it. Hide them all, or one plugin's, in the settings under **Map Functions**.
+- Shows hunt marks if you use **Hunt Helper** (the marks in your train) or **Hunt Alerts** (S ranks on your current world, and where trains start). Neither is required.
 
 It doesn't replace the minimap.
 
