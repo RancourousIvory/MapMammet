@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
 using System.Numerics;
@@ -99,6 +100,10 @@ public class SystemConfig : CharacterConfiguration
     public float AutoZoomScaleFactor = 0.33f;
 
     public bool SuppressNativeMapOpenSound = true;
+
+    // Markers that other plugins add over IPC. Sources are plugin internal names.
+    public bool ShowPluginMarkers = true;
+    public HashSet<string> HiddenMarkerSources = [];
 
     // Do not persist this setting
     [JsonIgnore]

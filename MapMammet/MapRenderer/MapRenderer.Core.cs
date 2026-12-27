@@ -279,6 +279,7 @@ public unsafe partial class MapRenderer : IDisposable
         DrawTemporaryMarkers();
         DrawGatheringMarkers();
         DrawFieldMarkers();
+        DrawPluginMarkers();
         DrawPlayer();
         DrawStaticTextMarkers();
         DrawFlag();

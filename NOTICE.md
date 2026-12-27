@@ -44,6 +44,10 @@ This fork is distributed under the same license. LICENSE has the full text.
   notice itself is kept above.
 - Added a release workflow.
 
+2026-12-27, RancourousIvory:
+
+- Added IPC calls that let other plugins put markers on the map (IPC.md).
+
 All other code is the original work of MidoriKami, harbingerftw and Mappy's
 contributors.
 

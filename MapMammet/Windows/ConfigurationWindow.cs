@@ -80,6 +80,23 @@ public class MapFunctionsTab : ITabItem
             configChanged |= ImGui.Checkbox("Center on Quest", ref System.SystemConfig.CenterOnQuest);
         }
 
+        ImGuiTweaks.Header("Markers From Other Plugins");
+        using (ImRaii.PushIndent()) {
+            configChanged |= ImGui.Checkbox("Show Markers From Other Plugins", ref System.SystemConfig.ShowPluginMarkers);
+
+            using (ImRaii.PushIndent())
+            using (ImRaii.Disabled(!System.SystemConfig.ShowPluginMarkers)) {
+                foreach (var (source, count) in System.IpcController.Markers.Sources) {
+                    var shown = !System.SystemConfig.HiddenMarkerSources.Contains(source);
+                    if (!ImGui.Checkbox($"{source} ({count})###markers_{source}", ref shown)) continue;
+
+                    if (shown) System.SystemConfig.HiddenMarkerSources.Remove(source);
+                    else System.SystemConfig.HiddenMarkerSources.Add(source);
+                    configChanged = true;
+                }
+            }
+        }
+
         ImGuiTweaks.Header("Misc Options");
         using (ImRaii.PushIndent()) {
             configChanged |= ImGui.Checkbox("Show Misc Tooltips", ref System.SystemConfig.ShowMiscTooltips);

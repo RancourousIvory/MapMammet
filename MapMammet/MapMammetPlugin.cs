@@ -35,6 +35,7 @@ public sealed class MapMammetPlugin : IDalamudPlugin
 
         System.CommandManager = new CommandManager(Service.PluginInterface, "mapmam", "mapmammet");
 
+        System.IpcController = new IpcController();
         System.MapRenderer = new MapRenderer.MapRenderer();
 
         System.ConfigWindow = new ConfigurationWindow();
@@ -73,6 +74,8 @@ public sealed class MapMammetPlugin : IDalamudPlugin
             DisableDelegate = _ => System.WindowManager.GetWindow<FlagHistoryWindow>()?.Close(),
             ToggleDelegate = _ => System.WindowManager.GetWindow<FlagHistoryWindow>()?.UnCollapseOrToggle(),
         });
+
+        System.IpcController.AnnounceReady();
     }
 
     private unsafe void OpenMapWindow() => AgentMap.Instance()->Show();
@@ -86,6 +89,7 @@ public sealed class MapMammetPlugin : IDalamudPlugin
         System.AreaMapController.Dispose();
         System.FlagController.Dispose();
         System.MapRenderer.Dispose();
+        System.IpcController.Dispose();
 
         Service.PluginInterface.UiBuilder.OpenMainUi -= OpenMapWindow;
     }

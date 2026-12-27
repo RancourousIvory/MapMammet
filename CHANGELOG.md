@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.3.0.0
+
+- Other plugins can put their own markers on the map. You can hide them all, or one plugin's, in the settings under Map Functions.
+- For plugin developers: IPC.md describes the calls.
+
 ## 3.2.0.1
 
 First Map Mammet release, based on Mappy 3.2.0.0.

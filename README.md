@@ -14,6 +14,7 @@ Map Mammet is a fork of [Mappy](https://github.com/harbingerftw/Mappy), original
 - **Search** finds maps, aetherytes, aethernet shards and points of interest.
 - **Right-click** the map for more: place a flag, or open the quest, FATE and flag history lists. Click an entry in a list to centre the map on it.
 - Shows fog of war, your radar range and view cone, and can follow your character.
+- Shows markers from other plugins that support it. Hide them all, or one plugin's, in the settings under **Map Functions**.
 
 It doesn't replace the minimap.
 
@@ -48,12 +49,18 @@ Map Mammet isn't in the official Dalamud plugin list. Add the Mammet plugins rep
 
 Custom repositories aren't reviewed by the Dalamud team. Only add repositories you trust.
 
+## For plugin developers
+
+Other plugins can add markers to the map over IPC. [IPC.md](IPC.md) has the calls and an example.
+
 ## Building from source
 
 1. Clone with `git clone --recurse-submodules https://github.com/RancourousIvory/MapMammet` (KamiLib is a submodule).
 2. Build: `dotnet build MapMammet/MapMammet.csproj -c Release` (needs the .NET 10 SDK and XIVLauncher installed).
 3. In game: `/xlsettings` > **Experimental** > **Dev Plugin Locations** > add the full path to `MapMammet\bin\Release\MapMammet.dll` in your clone > Save.
 4. `/xlplugins` > **Dev Tools** > **Installed Dev Plugins** > enable **Map Mammet**.
+
+The marker checks run outside the game: `dotnet run --project tests/MarkerHarness`.
 
 ## Releasing
 
