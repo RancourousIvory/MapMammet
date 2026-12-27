@@ -3,7 +3,7 @@
     "Author": "RancourousIvory",
     "Name": "Map Mammet",
     "InternalName": "MapMammet",
-    "AssemblyVersion": "3.3.0.0",
+    "AssemblyVersion": "3.4.0.0",
     "Description": "Replaces the in-game map with a movable, resizable window: choose which icons show and how big they are, search for maps and aetherytes, and list quests, FATEs and recent flags.\r\n\r\nMap Mammet is a fork of Mappy by MidoriKami and harbingerftw (AGPL-3.0) that fixes maps that load black or blank, HD map textures, and quest and gathering links that open the wrong map. Don't enable it together with Mappy: both replace the map.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/RancourousIvory/MapMammet",
@@ -23,11 +23,11 @@
     "LoadPriority": 0,
     "Punchline": "A more versatile in-game map.",
     "AcceptsFeedback": true,
-    "DownloadLinkInstall": "https://github.com/RancourousIvory/MapMammet/releases/download/v3.3.0.0/latest.zip",
-    "DownloadLinkUpdate": "https://github.com/RancourousIvory/MapMammet/releases/download/v3.3.0.0/latest.zip",
-    "DownloadLinkTesting": "https://github.com/RancourousIvory/MapMammet/releases/download/v3.3.0.0/latest.zip",
+    "DownloadLinkInstall": "https://github.com/RancourousIvory/MapMammet/releases/download/v3.4.0.0/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/RancourousIvory/MapMammet/releases/download/v3.4.0.0/latest.zip",
+    "DownloadLinkTesting": "https://github.com/RancourousIvory/MapMammet/releases/download/v3.4.0.0/latest.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
-    "LastUpdate": 1798400817
+    "LastUpdate": 1798404431
   }
 ]
