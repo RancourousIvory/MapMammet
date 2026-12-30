@@ -65,6 +65,8 @@ The marker checks run outside the game: `dotnet run --project tests/MarkerHarnes
 
 ## Releasing
 
+First add a `## <version>` section to [CHANGELOG.md](CHANGELOG.md) saying what changed for players. They see it in Dalamud's plugin installer, and a release without one fails.
+
 Push a version tag such as `v3.2.0.1`. The Release workflow builds the plugin with that version, attaches `latest.zip` to a GitHub release, and updates `repo.json` on `main`. [MammetPlugins](https://github.com/RancourousIvory/MammetPlugins) picks the new version up from there.
 
 ## License
